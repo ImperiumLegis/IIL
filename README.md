@@ -2,6 +2,22 @@
 
 Imperium Intent Language is the proposal and review core of **Imperium Legis**. It gives an agent a precise way to say what it wants to do, an organization a way to check that request against its rules, and a reviewer a record of the exact edit they approved.
 
+## Try changing one digit
+
+In a terminal with Python 3.12, clone the public examples and install the released wheel in your active virtual environment.
+
+```sh
+git clone https://github.com/ImperiumLegis/IIL.git
+cd IIL
+python -m pip install "https://github.com/ImperiumLegis/IIL/releases/download/v0.3.0/imperium_iil-0.3.0-py3-none-any.whl#sha256=3e7abacb96aa60441bcdeb1a4d84a693dd51cd6b0ea27c67927e122fd803d2ec"
+python -I -m imperium_iil.approval examples/exact-update/guide-a.json examples/exact-update/guide-a.json
+python -I -m imperium_iil.approval examples/exact-update/guide-a.json examples/exact-update/guide-b.json
+```
+
+Read the proposed edit and type `APPROVE` at each prompt. Both runs ask you to approve “Run step 1.” The first submits that edit and prints `APPROVAL_MATCHED`. The second submits “Run step 2” and prints `FRESH_REVIEW_REQUIRED` with exit code 1. This local comparison uses bundled fixtures and needs no account or API token. [Signed review walkthrough](#verify-a-signed-review-in-another-process)
+
+## What the review covers
+
 For an exact file edit, the reviewer can inspect the task, the original file at a pinned Git commit, and the complete replacement before signing. IIL fingerprints the proposal, context and baseline together. A verifier can then compare the actual tool call against that approval and require fresh proof from the enrolled requester session. The GitHub connector checks the original file against its Git blob ID. [Exact-edit walkthrough](docs/EXACT_UTF8.md) · [GitHub snapshot connector](docs/GITHUB_SNAPSHOT.md)
 
 Consider the instruction “Read the README and leave the authentication files alone.” Someone has to decide which repository you meant, which revision of the README to read, and which files count as authentication files. IIL gives those details a place in the proposal or the organization’s resource catalog. If the agent asks for a file in the excluded group, the reviewer can see exactly which rule blocked the request.
